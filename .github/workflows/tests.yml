@@ -6,7 +6,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
     steps:
@@ -16,6 +16,15 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 11.0.x
+      - name: Setup PowerShell 7.7.0
+        shell: bash
+        run: |
+          deb=$(mktemp)
+          trap 'rm -f "$deb"' EXIT
+          curl --fail --location --retry 5 --output "$deb" https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/powershell_7.7.0-1.deb_amd64.deb
+          echo 'becb565095ba0569e1b6d18055ce1114a426523145e6e5ac856928f6b9b013c4  '"$deb" | sha256sum --check
+          sudo apt-get install --yes "$deb"
+          pwsh --version
       - name: Test
         run: dotnet test
       - name: Publish module locally
