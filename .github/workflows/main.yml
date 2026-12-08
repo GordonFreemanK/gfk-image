@@ -28,7 +28,7 @@ jobs:
       - name: Setup PowerShell 7.7.0
         shell: bash
         run: |
-          deb=$(mktemp)
+          deb=$(mktemp --suffix=.deb)
           trap 'rm -f "$deb"' EXIT
           curl --fail --location --retry 5 --output "$deb" https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/powershell_7.7.0-1.deb_amd64.deb
           echo 'becb565095ba0569e1b6d18055ce1114a426523145e6e5ac856928f6b9b013c4  '"$deb" | sha256sum --check
