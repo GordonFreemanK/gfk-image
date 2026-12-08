@@ -16,7 +16,7 @@ Written in C# / PowerShell, and tested on Windows.
 
 These tools must be installed and are free, open-source and available on Windows, Linux and macOS.
 
-- [PowerShell](https://learn.microsoft.com/powershell/) 7.6 or later is required to run the module. It is written in C# ([sources](https://github.com/powershell/powershell)).
+- [PowerShell](https://learn.microsoft.com/powershell/) 7.7 or later is required to run the module. It is written in C# ([sources](https://github.com/powershell/powershell)).
 
 - [digiKam](https://www.digikam.org/download/) is an image manager written in C++ ([sources](https://invent.kde.org/graphics/digikam), [mirror](https://github.com/KDE/digikam)) for visually organizing, viewing and editing image collections using file operations, image transformations and metadata editing. It features [Batch Queue Manager](https://userbase.kde.org/Digikam/Batch_Process) which allows defining and batch-processing groups of images using configurable plugins, including the **User Shell Script** plugin. Due to a change in the way that plugin works, this module is only compatible with **digiKam versions 8 and above**.
 
@@ -321,6 +321,14 @@ Get-Module GFK.Image | Uninstall-Module
 ```
 
 ## c. Modify the code
+
+The generated Time API client is checked in. To regenerate it, run:
+
+```powershell
+dotnet build GFK.Time.API.Client/GFK.Time.API.Client.csproj -p:RegenerateTimeApiClient=true
+```
+
+Regeneration fetches the Time API OpenAPI document, so its endpoint must be available.
 
 ## d. Deploy the module to the user environment for testing
 
