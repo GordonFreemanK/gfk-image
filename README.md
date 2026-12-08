@@ -322,6 +322,14 @@ Get-Module GFK.Image | Uninstall-Module
 
 ## c. Modify the code
 
+The generated Time API client is checked in. To regenerate it, run:
+
+```powershell
+dotnet build GFK.Time.API.Client/GFK.Time.API.Client.csproj -p:RegenerateTimeApiClient=true
+```
+
+Regeneration fetches the Time API OpenAPI document, so its endpoint must be available.
+
 ## d. Deploy the module to the user environment for testing
 
 ```powershell

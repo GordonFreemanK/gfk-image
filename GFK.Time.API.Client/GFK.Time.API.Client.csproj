@@ -4,7 +4,6 @@
         <TargetFramework>net11.0</TargetFramework>
         <Nullable>enable</Nullable>
         <LangVersion>14.0</LangVersion>
-        <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
     </PropertyGroup>
 
     <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
@@ -19,7 +18,7 @@
       </PackageReference>
     </ItemGroup>
 
-    <Target Name="NSwag" AfterTargets="PostBuildEvent" Condition=" '$(Configuration)' == 'Debug' ">
+    <Target Name="NSwag" BeforeTargets="CoreCompile" Condition=" '$(RegenerateTimeApiClient)' == 'true' ">
         <Exec WorkingDirectory="$(ProjectDir)" EnvironmentVariables="ASPNETCORE_ENVIRONMENT=Development" Command="$(NSwagExe_Net110) run nswag.json /variables:Configuration=$(Configuration)" />
     </Target>
 </Project>
