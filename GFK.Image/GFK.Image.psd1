@@ -12,7 +12,7 @@
 RootModule = 'GFK.Image.dll'
 
 # Version number of this module.
-ModuleVersion = '2.0.6'
+ModuleVersion = '3.0.0'
 
 # Supported PSEditions
 CompatiblePSEditions = @('Core')
@@ -33,7 +33,7 @@ Copyright = '(c) 2022-2026 GordonFreemanK. All rights reserved.'
 Description = 'PowerShell scripts to manipulate photo metadata using ExifTool and an application to enable PowerShell in digiKam'
 
 # Minimum version of the PowerShell engine required by this module
-PowerShellVersion = '7.6'
+PowerShellVersion = '7.7'
 
 # Name of the PowerShell host required by this module
 # PowerShellHostName = ''
